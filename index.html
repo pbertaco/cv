@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pablo Bertaco - iOS Architect | CV</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; line-height: 1.6; color: #1a1a1a; background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%); min-height: 100vh; }
+        .container { max-width: 950px; margin: 20px auto; background: white; padding: 50px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); border-radius: 12px; border-top: 5px solid #0066cc; }
+        
+        .lang-toggle { position: absolute; top: 20px; right: 20px; }
+        .lang-toggle button { padding: 8px 14px; margin: 0 4px; border: 1px solid #ddd; background: white; color: #666; cursor: pointer; border-radius: 6px; font-weight: 500; font-size: 12px; transition: all 0.3s; }
+        .lang-toggle button.active { background: #0066cc; color: white; border-color: #0066cc; }
+        .lang-toggle button:hover { border-color: #0066cc; }
+        
+        .header { padding-bottom: 25px; margin-bottom: 35px; border-bottom: 1px solid #e5e5e5; }
+        .name { font-size: 36px; font-weight: 800; color: #0066cc; letter-spacing: -0.5px; }
+        .headline { font-size: 15px; color: #666; margin-top: 8px; font-weight: 500; }
+        .contact { display: grid; grid-template-columns: repeat(2, auto); gap: 15px 25px; margin-top: 12px; font-size: 13px; }
+        .contact a { color: #0066cc; text-decoration: none; transition: all 0.2s; }
+        .contact a:hover { color: #0052a3; text-decoration: underline; }
+        .contact span { color: #666; }
+        
+        .section { margin-bottom: 35px; }
+        .section-title { font-size: 16px; font-weight: 700; color: #0066cc; border-bottom: 2px solid #0066cc; padding-bottom: 10px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .experience-item { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e5e5; }
+        .experience-item:last-child { border-bottom: none; }
+        .role { font-weight: 700; font-size: 16px; color: #1a1a1a; }
+        .company { color: #0066cc; font-weight: 600; font-size: 15px; }
+        .duration { color: #999; font-size: 13px; margin-top: 4px; }
+        .description { margin-top: 10px; font-size: 14px; color: #444; line-height: 1.7; }
+        .description ul { margin-left: 20px; margin-top: 8px; }
+        .description li { margin-bottom: 6px; }
+        
+        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .project-card { background: #f8fafb; padding: 18px; border-left: 4px solid #0066cc; border-radius: 8px; transition: transform 0.2s, box-shadow 0.2s; }
+        .project-card:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,102,204,0.08); }
+        .project-name { font-weight: 700; color: #0066cc; font-size: 15px; }
+        .project-stack { font-size: 11px; color: #999; margin-top: 6px; letter-spacing: 0.3px; }
+        .project-info { font-size: 13px; color: #555; margin-top: 10px; line-height: 1.6; }
+        
+        .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+        .skill-category { background: #f8fafb; padding: 14px; border-radius: 8px; border-left: 3px solid #0066cc; }
+        .skill-title { font-weight: 700; color: #0066cc; font-size: 13px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .skill-items { font-size: 13px; color: #555; line-height: 1.8; }
+        
+        .hidden { display: none; }
+        
+        @media (max-width: 768px) {
+            .container { padding: 25px; }
+            .contact { grid-template-columns: 1fr; gap: 10px; }
+            .project-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+            .lang-toggle { position: static; margin-bottom: 20px; text-align: center; }
+            .name { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="lang-toggle">
+            <button class="lang-btn active" data-lang="pt">Português</button>
+            <button class="lang-btn" data-lang="en">English</button>
+        </div>
+        
+        <div class="header">
+            <div class="name">Pablo Bertaco</div>
+            <div class="headline" data-i18n="headline">iOS Architect | 10+ Years Experience | Swift • Objective-C • Enterprise Architecture</div>
+            <div class="contact">
+                <div><a href="mailto:bertacopablo@gmail.com">bertacopablo@gmail.com</a></div>
+                <div><a href="tel:+5551997572814">+55 51 99757-2814</a></div>
+                <div><a href="https://www.linkedin.com/in/pbertaco/" target="_blank">LinkedIn</a></div>
+                <div><a href="https://github.com/pbertaco" target="_blank">GitHub</a></div>
+            </div>
+        </div>
+        
+        <!-- ABOUT SECTION -->
+        <div class="section">
+            <div class="section-title" data-i18n="about">Profile</div>
+            <p data-i18n="about-text">Experienced iOS Architect with 10+ years building enterprise-scale mobile platforms. Architected uMov.me's multi-tenant system serving 30+ white-label apps (2,000+ Objective-C files, 850+ Swift files, 310+ SQL schemas). Expert in modern Swift architecture (SwiftUI, Combine, async/await), database optimization, and large-team collaboration. Recently published "Guild of Hunters" on Steam, a full-cycle indie game demonstrating product development expertise. Seeking iOS-focused engineering roles with modern tech stacks.</p>
+        </div>
+        
+        <!-- EXPERIENCE SECTION -->
+        <div class="section">
+            <div class="section-title" data-i18n="experience">Professional Experience</div>
+            
+            <div class="experience-item">
+                <div class="role" data-i18n="role-1">iOS Architect & Technical Lead</div>
+                <div class="company" data-i18n="company-1">uMov.me S.A. | AI-Powered Field Operations Platform</div>
+                <div class="duration">Nov 2017 - Nov 2026 (9 years 1 month) | Porto Alegre, RS, Brazil</div>
+                <div class="description">
+                    <p data-i18n="exp1-desc">Architected and led development of enterprise multi-tenant iOS platform for AI-powered field operations. Served 30+ white-label clients across transportation, delivery, maintenance, and service industries with real-time geolocation, offline sync, intelligent routing, and dynamic forms.</p>
+                    <ul>
+                        <li data-i18n="exp1-1"><strong>Codebase Scale:</strong> 2,058 Objective-C files + 853 Swift files in production across 30+ white-label variants</li>
+                        <li data-i18n="exp1-2"><strong>Database Architecture:</strong> Designed & optimized 310+ SQL schemas for multi-tenant, high-performance SQLite deployments</li>
+                        <li data-i18n="exp1-3"><strong>Modern Swift Adoption:</strong> Led team migration from UIKit → SwiftUI, adoption of Combine, async/await, StoreKit 2</li>
+                        <li data-i18n="exp1-4"><strong>AI-Augmented Development:</strong> Early GitHub Copilot adopter (Jun 2021). 50%+ boilerplate acceleration, architecture review, test generation</li>
+                        <li data-i18n="exp1-5"><strong>Internationalization:</strong> Shipped localization system supporting 8 languages at scale</li>
+                        <li data-i18n="exp1-6"><strong>Team Leadership:</strong> Code reviews, junior mentoring, feature architecture decisions</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="experience-item">
+                <div class="role" data-i18n="role-2">iOS Developer</div>
+                <div class="company" data-i18n="company-2">BEPiD - Apple Developer Academy Program</div>
+                <div class="duration">Feb 2015 - Dec 2016 (1 year 11 months) | Porto Alegre, RS, Brazil</div>
+                <div class="description">
+                    <p data-i18n="exp2-desc">Foundation in professional iOS development. Shipped first commercial iOS applications, mastered Swift & Objective-C fundamentals, App Store submission best practices.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PROJECTS SECTION -->
+        <div class="section">
+            <div class="section-title" data-i18n="projects">Featured Projects</div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-name">Guild of Hunters</div>
+                    <div class="project-stack">C# • MonoGame • Steam • Game AI • 1,209 commits</div>
+                    <div class="project-info">
+                        <strong data-i18n="proj-guild-status">Published on Steam (Feb 21, 2026)</strong><br/>
+                        <span data-i18n="proj-guild-desc">Full-cycle indie game: 4 years development (May 2022 to Sep 2026), 296 C# files, 25+ AI-driven enemy types, procedural behavior patterns. Demonstrates product development expertise, sustained iteration, and post-launch maintenance discipline. 10 official versions shipped (v0.0.0 through v1.0.8).</span>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-name">uMov.me iOS Platform</div>
+                    <div class="project-stack">Swift • Objective-C • SQLite • Multi-tenant • 310+ Schemas</div>
+                    <div class="project-info">
+                        <strong data-i18n="proj-umov-status">Enterprise Platform (9 years)</strong><br/>
+                        <span data-i18n="proj-umov-desc">2,058 Objective-C files, 853 Swift files serving 30+ white-label apps across transportation, delivery, maintenance and field services. Architected multi-tenant system with 310+ SQL schemas. Localization in 8 languages. Modern Swift adoption (SwiftUI, Combine, async/await). 5+ years GitHub Copilot integration.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SKILLS SECTION -->
+        <div class="section">
+            <div class="section-title" data-i18n="skills">Technical Skills</div>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-title" data-i18n="skill-languages">Languages</div>
+                    <div class="skill-items">Swift<br/>Objective-C<br/>C#<br/>JavaScript</div>
+                </div>
+                
+                <div class="skill-category">
+                    <div class="skill-title" data-i18n="skill-frameworks">iOS Frameworks</div>
+                    <div class="skill-items">SwiftUI<br/>Combine<br/>async/await<br/>StoreKit 2</div>
+                </div>
+                
+                <div class="skill-category">
+                    <div class="skill-title" data-i18n="skill-db">Database</div>
+                    <div class="skill-items">SQLite<br/>Core Data<br/>Query Optimization<br/>Multi-tenant Design</div>
+                </div>
+                
+                <div class="skill-category">
+                    <div class="skill-title" data-i18n="skill-other">Architecture</div>
+                    <div class="skill-items">Coordinator Pattern<br/>MVVM/MVC<br/>TDD<br/>GitHub Copilot</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- EDUCATION SECTION -->
+        <div class="section">
+            <div class="section-title" data-i18n="education">Education</div>
+            
+            <div class="experience-item">
+                <div class="role" data-i18n="apple-academy">Apple Developer Academy</div>
+                <div class="company" data-i18n="apple-academy-org">Tecnopuc - Porto Alegre, Brazil</div>
+                <div class="duration">2013 - 2015 (2 years)</div>
+                <div class="description">
+                    <p data-i18n="apple-academy-desc">Intensive training program in Apple development. Partnership between PUCRS, Apple, and Instituto Eldorado. 450+ developers trained for major tech companies and global startups since 2013. Foundation in Swift/Objective-C fundamentals, App Store submission best practices, product development mindset.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- LANGUAGES SECTION -->
+        <div class="section">
+            <div class="section-title" data-i18n="languages">Languages</div>
+            <p><strong data-i18n="lang-pt">Portuguese:</strong> <span data-i18n="lang-pt-level">Native</span></p>
+            <p><strong data-i18n="lang-en">English:</strong> <span data-i18n="lang-en-level">Advanced (B2/C1)</span></p>
+        </div>
+    </div>
+    
+    <script>
+        const translations = {
+            pt: {
+                headline: "iOS Architect | 10+ Anos de Experiência | Swift • Objective-C • Enterprise Architecture",
+                about: "Perfil",
+                "about-text": "iOS Architect com 10+ anos construindo plataformas mobile em escala empresarial. Arquitetei o sistema multi-tenant da uMov.me servindo 30+ white-label apps (2.000+ Objective-C, 850+ Swift, 310+ SQL schemas). Especialista em arquitetura Swift moderna (SwiftUI, Combine, async/await), otimização de banco de dados e colaboração em grandes times. Recentemente lancei 'Guild of Hunters' na Steam, jogo indie demonstrando expertise em full-cycle product development. Buscando roles iOS-focused com tech stacks modernos.",
+                experience: "Experiência Profissional",
+                "role-1": "iOS Architect & Technical Lead",
+                "company-1": "uMov.me S.A. | Plataforma de Operações de Campo com IA",
+                "exp1-desc": "Arquiteto e líder técnico no desenvolvimento de plataforma iOS multi-tenant para operações de campo alimentadas por IA. Serviu 30+ clientes white-label em transporte, delivery, manutenção e serviços com geolocalização em tempo real, sincronização offline, roteamento inteligente e formulários dinâmicos.",
+                "exp1-1": "<strong>Escala de Codebase:</strong> 2.058 arquivos Objective-C + 853 Swift em produção servindo 30+ variações white-label",
+                "exp1-2": "<strong>Arquitetura de BD:</strong> Desenhei & otimizei 310+ SQL schemas para multi-tenant com SQLite de alta performance",
+                "exp1-3": "<strong>Adoção Swift Moderno:</strong> Lideiei migração UIKit → SwiftUI, adoção Combine, async/await, StoreKit 2",
+                "exp1-4": "<strong>Desenvolvimento com IA:</strong> Early adopter GitHub Copilot (Jun 2021). Aceleração 50%+ em boilerplate, reviews de arquitetura, geração de testes",
+                "exp1-5": "<strong>Internacionalização:</strong> Shipped sistema de localização suportando 8 idiomas em escala",
+                "exp1-6": "<strong>Liderança Técnica:</strong> Code reviews, mentoria de juniores, decisões de arquitetura de features",
+                "role-2": "iOS Developer",
+                "company-2": "BEPiD - Apple Developer Academy Program",
+                "exp2-desc": "Fundação em desenvolvimento iOS profissional. Lancei primeiras aplicações iOS comerciais, dominei fundamentos Swift & Objective-C, App Store submission best practices.",
+                projects: "Projetos Destacados",
+                "proj-guild-status": "Publicado na Steam (21 de fev de 2026)",
+                "proj-guild-desc": "Jogo indie full-cycle: 4 anos desenvolvimento (Mai 2022 a Set 2026), 296 arquivos C#, 25+ tipos inimigos com IA procedural. Demonstra expertise em product development, iteração sustentada e manutenção pós-launch. 10 versões oficiais shipped (v0.0.0 até v1.0.8).",
+                "proj-umov-status": "Plataforma Empresarial (9 anos)",
+                "proj-umov-desc": "2.058 arquivos Objective-C, 853 Swift servindo 30+ white-label apps em transporte, delivery, manutenção e serviços de campo. Arquitetei sistema multi-tenant com 310+ SQL schemas. Localização em 8 idiomas. Adoção Swift moderno (SwiftUI, Combine, async/await). 5+ anos integração GitHub Copilot.",
+                skills: "Competências Técnicas",
+                "skill-languages": "Linguagens",
+                "skill-frameworks": "Frameworks iOS",
+                "skill-db": "Banco de Dados",
+                "skill-other": "Arquitetura",
+                languages: "Idiomas",
+                "lang-pt": "Português:",
+                "lang-pt-level": "Nativo",
+                "lang-en": "Inglês:",
+                "lang-en-level": "Avançado (B2/C1)",
+                education: "Educação",
+                "apple-academy": "Apple Developer Academy",
+                "apple-academy-org": "Tecnopuc - Porto Alegre, Brazil",
+                "apple-academy-desc": "Programa de formação intensiva em desenvolvimento Apple. Parceria PUCRS, Apple e Instituto Eldorado. 450+ desenvolvedores treinados para big techs e startups globais desde 2013. Fundação em Swift/Objective-C, App Store best practices, product development mindset."
+            },
+            en: {
+                headline: "iOS Architect | 10+ Years Experience | Swift • Objective-C • Enterprise Architecture",
+                about: "Profile",
+                "about-text": "Experienced iOS Architect with 10+ years building enterprise-scale mobile platforms. Architected uMov.me's multi-tenant system serving 30+ white-label apps (2,000+ Objective-C files, 850+ Swift files, 310+ SQL schemas). Expert in modern Swift architecture (SwiftUI, Combine, async/await), database optimization, and large-team collaboration. Recently published 'Guild of Hunters' on Steam, a full-cycle indie game demonstrating product development expertise. Seeking iOS-focused engineering roles with modern tech stacks.",
+                experience: "Professional Experience",
+                "role-1": "iOS Architect & Technical Lead",
+                "company-1": "uMov.me S.A. | AI-Powered Field Operations Platform",
+                "exp1-desc": "Architected and led development of enterprise multi-tenant iOS platform for AI-powered field operations. Served 30+ white-label clients across transportation, delivery, maintenance, and service industries with real-time geolocation, offline sync, intelligent routing, and dynamic forms.",
+                "exp1-1": "<strong>Codebase Scale:</strong> 2,058 Objective-C files + 853 Swift files in production across 30+ white-label variants",
+                "exp1-2": "<strong>Database Architecture:</strong> Designed & optimized 310+ SQL schemas for multi-tenant, high-performance SQLite deployments",
+                "exp1-3": "<strong>Modern Swift Adoption:</strong> Led team migration from UIKit → SwiftUI, adoption of Combine, async/await, StoreKit 2",
+                "exp1-4": "<strong>AI-Augmented Development:</strong> Early GitHub Copilot adopter (Jun 2021). 50%+ boilerplate acceleration, architecture review, test generation",
+                "exp1-5": "<strong>Internationalization:</strong> Shipped localization system supporting 8 languages at scale",
+                "exp1-6": "<strong>Team Leadership:</strong> Code reviews, junior mentoring, feature architecture decisions",
+                "role-2": "iOS Developer",
+                "company-2": "BEPiD - Apple Developer Academy Program",
+                "exp2-desc": "Foundation in professional iOS development. Shipped first commercial iOS applications, mastered Swift & Objective-C fundamentals, App Store submission best practices.",
+                projects: "Featured Projects",
+                "proj-guild-status": "Published on Steam (Feb 21, 2026)",
+                "proj-guild-desc": "Full-cycle indie game: 4 years development (May 2022 to Sep 2026), 296 C# files, 25+ AI-driven enemy types, procedural behavior patterns. Demonstrates product development expertise, sustained iteration, and post-launch maintenance discipline. 10 official versions shipped (v0.0.0 through v1.0.8).",
+                "proj-umov-status": "Enterprise Platform (9 years)",
+                "proj-umov-desc": "2,058 Objective-C files, 853 Swift files serving 30+ white-label apps across transportation, delivery, maintenance and field services. Architected multi-tenant system with 310+ SQL schemas. Localization in 8 languages. Modern Swift adoption (SwiftUI, Combine, async/await). 5+ years GitHub Copilot integration.",
+                skills: "Technical Skills",
+                "skill-languages": "Languages",
+                "skill-frameworks": "iOS Frameworks",
+                "skill-db": "Database",
+                "skill-other": "Architecture",
+                languages: "Languages",
+                "lang-pt": "Portuguese:",
+                "lang-pt-level": "Native",
+                "lang-en": "English:",
+                "lang-en-level": "Advanced (B2/C1)",
+                education: "Education",
+                "apple-academy": "Apple Developer Academy",
+                "apple-academy-org": "Tecnopuc - Porto Alegre, Brazil",
+                "apple-academy-desc": "Intensive training program in Apple development. Partnership between PUCRS, Apple, and Instituto Eldorado. 450+ developers trained for major tech companies and global startups since 2013. Foundation in Swift/Objective-C fundamentals, App Store submission best practices, product development mindset."
+            }
+        };
+        
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                const lang = btn.dataset.lang;
+                switchLanguage(lang);
+            });
+        });
+        
+        function switchLanguage(lang) {
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[lang][key]) {
+                    const content = translations[lang][key];
+                    // Use innerHTML only if content contains HTML tags, otherwise use textContent for safety
+                    if (content.includes('<') && content.includes('>')) {
+                        el.innerHTML = content;
+                    } else {
+                        el.textContent = content;
+                    }
+                }
+            });
+        }
+        
+        switchLanguage("pt");
+    </script>
+</body>
+</html>
