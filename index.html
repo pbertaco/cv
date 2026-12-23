@@ -7,46 +7,73 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; line-height: 1.6; color: #1a1a1a; background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%); min-height: 100vh; }
-        .container { max-width: 950px; margin: 20px auto; background: white; padding: 50px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); border-radius: 12px; border-top: 5px solid #0066cc; }
+        .container { max-width: 950px; margin: 20px auto; background: white; padding: 35px 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); border-radius: 12px; border-top: 5px solid #0066cc; }
         
         .lang-toggle { position: absolute; top: 20px; right: 20px; }
         .lang-toggle button { padding: 8px 14px; margin: 0 4px; border: 1px solid #ddd; background: white; color: #666; cursor: pointer; border-radius: 6px; font-weight: 500; font-size: 12px; transition: all 0.3s; }
         .lang-toggle button.active { background: #0066cc; color: white; border-color: #0066cc; }
         .lang-toggle button:hover { border-color: #0066cc; }
         
-        .header { padding-bottom: 25px; margin-bottom: 35px; border-bottom: 1px solid #e5e5e5; }
-        .name { font-size: 36px; font-weight: 800; color: #0066cc; letter-spacing: -0.5px; }
-        .headline { font-size: 15px; color: #666; margin-top: 8px; font-weight: 500; }
-        .contact { display: grid; grid-template-columns: repeat(2, auto); gap: 15px 25px; margin-top: 12px; font-size: 13px; }
+        .header { padding-bottom: 15px; margin-bottom: 20px; border-bottom: 1px solid #e5e5e5; }
+        .name { font-size: 32px; font-weight: 800; color: #0066cc; letter-spacing: -0.5px; }
+        .headline { font-size: 13px; color: #666; margin-top: 5px; font-weight: 500; }
+        .contact { display: flex; gap: 15px; margin-top: 8px; font-size: 12px; flex-wrap: wrap; }
         .contact a { color: #0066cc; text-decoration: none; transition: all 0.2s; }
         .contact a:hover { color: #0052a3; text-decoration: underline; }
         .contact span { color: #666; }
+        .contact div::after { content: "•"; margin-left: 15px; color: #ddd; }
+        .contact div:last-child::after { content: ""; }
         
-        .section { margin-bottom: 35px; }
-        .section-title { font-size: 16px; font-weight: 700; color: #0066cc; border-bottom: 2px solid #0066cc; padding-bottom: 10px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .section { margin-bottom: 20px; }
+        .section-title { font-size: 14px; font-weight: 700; color: #0066cc; border-bottom: 2px solid #0066cc; padding-bottom: 8px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
         
-        .experience-item { margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid #e5e5e5; }
+        .experience-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #e5e5e5; }
         .experience-item:last-child { border-bottom: none; }
-        .role { font-weight: 700; font-size: 16px; color: #1a1a1a; }
-        .company { color: #0066cc; font-weight: 600; font-size: 15px; }
-        .duration { color: #999; font-size: 13px; margin-top: 4px; }
-        .description { margin-top: 10px; font-size: 14px; color: #444; line-height: 1.7; }
-        .description ul { margin-left: 20px; margin-top: 8px; }
-        .description li { margin-bottom: 6px; }
+        .role { font-weight: 700; font-size: 14px; color: #1a1a1a; }
+        .company { color: #0066cc; font-weight: 600; font-size: 13px; }
+        .duration { color: #999; font-size: 12px; margin-top: 2px; }
+        .description { margin-top: 8px; font-size: 13px; color: #444; line-height: 1.6; }
+        .description ul { margin-left: 20px; margin-top: 6px; }
+        .description li { margin-bottom: 4px; }
         
-        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .project-card { background: #f8fafb; padding: 18px; border-left: 4px solid #0066cc; border-radius: 8px; transition: transform 0.2s, box-shadow 0.2s; }
+        .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .project-card { background: #f8fafb; padding: 14px; border-left: 4px solid #0066cc; border-radius: 8px; transition: transform 0.2s, box-shadow 0.2s; page-break-inside: avoid; }
         .project-card:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,102,204,0.08); }
-        .project-name { font-weight: 700; color: #0066cc; font-size: 15px; }
-        .project-stack { font-size: 11px; color: #999; margin-top: 6px; letter-spacing: 0.3px; }
-        .project-info { font-size: 13px; color: #555; margin-top: 10px; line-height: 1.6; }
+        .project-name { font-weight: 700; color: #0066cc; font-size: 13px; }
+        .project-stack { font-size: 10px; color: #999; margin-top: 4px; letter-spacing: 0.3px; }
+        .project-info { font-size: 12px; color: #555; margin-top: 8px; line-height: 1.5; }
         
-        .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-        .skill-category { background: #f8fafb; padding: 14px; border-radius: 8px; border-left: 3px solid #0066cc; }
-        .skill-title { font-weight: 700; color: #0066cc; font-size: 13px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.3px; }
-        .skill-items { font-size: 13px; color: #555; line-height: 1.8; }
+        .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .skill-category { background: #f8fafb; padding: 10px; border-radius: 8px; border-left: 3px solid #0066cc; page-break-inside: avoid; }
+        .skill-title { font-weight: 700; color: #0066cc; font-size: 11px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .skill-items { font-size: 12px; color: #555; line-height: 1.6; }
+        
+        .experience-item { page-break-inside: avoid; }
         
         .hidden { display: none; }
+        
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+            z-index: 1000;
+        }
+        
+        .download-btn:hover {
+            background: #0052a3;
+            box-shadow: 0 6px 16px rgba(0, 102, 204, 0.4);
+            transform: translateY(-2px);
+        }
         
         @media (max-width: 768px) {
             .container { padding: 25px; }
@@ -55,10 +82,24 @@
             .skills-grid { grid-template-columns: repeat(2, 1fr); }
             .lang-toggle { position: static; margin-bottom: 20px; text-align: center; }
             .name { font-size: 28px; }
+            .download-btn { bottom: 20px; right: 20px; padding: 10px 16px; font-size: 12px; }
+        }
+        
+        @media print {
+            body { background: white; }
+            .container { margin: 0; padding: 0; box-shadow: none; border: none; border-radius: 0; }
+            .lang-toggle { display: none; }
+            .download-btn { display: none; }
+            .section { page-break-inside: avoid; }
+            .experience-item { page-break-inside: avoid; }
+            .project-card { page-break-inside: avoid; }
+            .project-grid { grid-template-columns: 1fr; }
+            @page { margin: 0; size: a4; }
         }
     </style>
 </head>
 <body>
+    <button class="download-btn" id="downloadBtn" onclick="downloadPDF()">Download PDF</button>
     <div class="container">
         <div class="lang-toggle">
             <button class="lang-btn active" data-lang="pt">Português</button>
@@ -70,7 +111,7 @@
             <div class="headline" data-i18n="headline">iOS Architect | 10+ Years Experience | Swift • Objective-C • Enterprise Architecture</div>
             <div class="contact">
                 <div><a href="mailto:bertacopablo@gmail.com">bertacopablo@gmail.com</a></div>
-                <div><a href="tel:+5551997572814">+55 51 99757-2814</a></div>
+                <div><a href="https://wa.me/5551997572814">+55 51 99757-2814</a></div>
                 <div><a href="https://www.linkedin.com/in/pbertaco/" target="_blank">LinkedIn</a></div>
                 <div><a href="https://github.com/pbertaco" target="_blank">GitHub</a></div>
             </div>
@@ -180,8 +221,7 @@
         <!-- LANGUAGES SECTION -->
         <div class="section">
             <div class="section-title" data-i18n="languages">Languages</div>
-            <p><strong data-i18n="lang-pt">Portuguese:</strong> <span data-i18n="lang-pt-level">Native</span></p>
-            <p><strong data-i18n="lang-en">English:</strong> <span data-i18n="lang-en-level">Advanced (B2/C1)</span></p>
+            <p><strong data-i18n="lang-pt">Portuguese:</strong> <span data-i18n="lang-pt-level">Native</span> | <strong data-i18n="lang-en">English:</strong> <span data-i18n="lang-en-level">Advanced (B2/C1)</span></p>
         </div>
     </div>
     
@@ -271,6 +311,10 @@
                 switchLanguage(lang);
             });
         });
+        
+        function downloadPDF() {
+            window.print();
+        }
         
         function switchLanguage(lang) {
             document.querySelectorAll("[data-i18n]").forEach(el => {
